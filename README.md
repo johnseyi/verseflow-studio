@@ -2,6 +2,8 @@
 
 Scripture display for live services and streams. It listens to the speaker, recognises Bible references as they are spoken, and shows the verse in OBS after the operator approves it. Everything runs on one Mac, with no cloud service and no account.
 
+![Typing a reference, choosing a background and sending the verse to the screen](docs/images/demo.gif)
+
 ![VerseFlow Studio with search, preview, on-screen view and style controls](docs/images/studio.png)
 
 ## What it does
