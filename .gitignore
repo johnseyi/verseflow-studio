@@ -1,0 +1,8 @@
+node_modules/
+runtime/
+data/
+obs-backup/
+web/meaning-model.onnx
+*.part
+.DS_Store
+.env*

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>VerseFlow · Output</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="slide.css">
+<style>body,html{width:100%;height:100%;margin:0;overflow:hidden;background:transparent;cursor:none}</style></head>
+<body><div id="screen" class="stage"></div><script type="module">
+import {show,ready} from './slide.js'
+const stage=document.getElementById('screen'),id='o-'+crypto.randomUUID()
+const role=({obs:'obs',test:'test'})[new URLSearchParams(location.search).get('role')]||'local'
+if(role==='test')document.title='VerseFlow · TEST output'
+let tag='',drawn='',rev=-1,boot='',seen=Date.now(),renderedAt=0
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+const painted=()=>document.hidden?Promise.resolve():Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),wait(250)])
+const report=(extra={})=>fetch('/output',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id,role,rev,boot,renderedAt,visible:!document.hidden,obs:!!window.obsstudio,...extra})}).catch(()=>{})
+async function sync(){
+ for(;;){
+   try{
+     const res=await fetch('/state'+(tag?'?since='+tag:''),{signal:AbortSignal.timeout(4500)})
+     if(!res.ok)throw Error()
+     const s=await res.json(),next=JSON.stringify([s.slide,s.key]);seen=Date.now()
+     if(next!==drawn){if(s.slide)await ready(s.slide);show(stage,s.slide,s.key);drawn=next;await painted();renderedAt=Date.now()}
+     tag=s.tag;rev=s.rev;boot=s.boot
+     stage.dataset.rev=rev;stage.dataset.renderedAt=renderedAt
+     report()
+   }catch{
+     // Lost the server: nobody could clear this screen, so go blank rather than leave it stuck.
+     if(Date.now()-seen>3000&&drawn){show(stage,null,JSON.parse(drawn)[1]);drawn='';tag=''}
+     await wait(300)
+   }
+ }
+}
+sync()
+addEventListener('pagehide',()=>report({gone:true}))
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+document.ondblclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+</script></body></html>

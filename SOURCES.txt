@@ -1,0 +1,119 @@
+VerseFlow 3.0 • Included resources
+
+King James Version (KJV, 1769) • 31,102 verses
+https://api.getbible.net/v2/kjv.json
+getBible KJV text, whitespace normalized and references indexed by canonical
+English book name. Check local requirements when using KJV in the UK.
+
+Berean Standard Bible (BSB) • 31,086 nonempty verse entries
+https://ebible.org/Scriptures/engbsb_vpl.zip
+https://berean.bible/terms.htm
+The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with
+Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation
+Committee. This text of God's Word has been dedicated to the public domain.
+
+World English Bible Updated (WEB, Protestant edition, 66 books)
+https://ebible.org/Scriptures/engwebp_vpl.zip
+https://ebible.org/engwebp/copyright.htm
+Public domain • 31,098 nonempty verse entries. World English Bible is a
+trademark of eBible.org. Uses the source wording and numbering.
+
+BSB and WEB tables are converted from verse-per-line text at eBible.org.
+Empty footnote-only entries are omitted. Verse numbers are not reassigned.
+NLT and The Message are not included. For questions on permissions see
+https://tyndalechristianresources.tyndale.com/permissions
+https://www.navpress.com/permissions
+
+Voice engine • Apache License 2.0, see Apache-2.0.txt
+Vosk Browser 0.0.8 by Ciaran O'Reilly, unmodified distribution script
+https://github.com/ccoreilly/vosk-browser
+https://registry.npmjs.org/vosk-browser/-/vosk-browser-0.0.8.tgz
+Vosk API by Alpha Cephei, based on Kaldi
+https://github.com/alphacep/vosk-api
+US English model copyright 2020 Alpha Cephei Inc
+https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+Repacked under model/ in tar.gz format for the WebAssembly runtime.
+uuid 9.0.0 in vosk-browser, see uuid-license.txt.
+
+Second recognizer • MIT License, see the upstream repository
+whisper.cpp v1.9.6, commit 96ec4d9823e9d0211944172da35f9f29134af990
+https://github.com/ggml-org/whisper.cpp
+runtime/whisper-server is not included. Build it from the source above.
+Model ggml-base.en.bin, 148 MB, not included, OpenAI Whisper weights, MIT License
+https://huggingface.co/ggerganov/whisper.cpp
+SHA-1   137c40403d78fd54d454da0f9bd998f78703390c (matches upstream)
+SHA-256 a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002
+To remove it, delete the runtime folder. The app then runs in Assisted mode.
+
+Backgrounds sunrise.svg, lake.svg and charcoal.svg were drawn for VerseFlow.
+
+Background photographs • all CC0 1.0, no attribution required
+https://creativecommons.org/publicdomain/zero/1.0/
+Cropped to 1920 x 1080 and stored locally. Listed as CC0 by Openverse, 28 December 2026.
+photo-hills.jpg  Asun Adá
+  https://wordpress.org/photos/photo/55968e7db0/
+photo-daybreak.jpg  oonjira chantanupa
+  https://wordpress.org/photos/photo/415693d144/
+photo-harvest.jpg  Erik-Jan Leusink ejleusink
+  https://commons.wikimedia.org/w/index.php?curid=61849791
+photo-stars.jpg  Natcha Boonroj
+  https://wordpress.org/photos/photo/512693d15a/
+photo-evening.jpg  Mark Westguard
+  https://wordpress.org/photos/photo/9886200324/
+photo-rays.jpg  Roopa Ashok Mirajkar
+  https://wordpress.org/photos/photo/88569d7349/
+
+Studio interface, bundled into web/studio.js and web/studio.css
+Source Serif 4 by Adobe, @fontsource-variable/source-serif-4 6.0.1 • SIL OFL 1.1, see SourceSerif-OFL.txt
+React and React DOM 19.3.1, Base UI 1.10.0, Sonner 2.0.8 • MIT
+Lucide React 1.96.0 • ISC, see Lucide.txt
+Build tools only: Vite 8.4.6, @vitejs/plugin-react 6.4.0, Tailwind CSS 4.3.5 • MIT
+Source is in ui/. Rebuild with: npx --no-install vite build
+
+Earlier interface
+Lucide static 0.468.0, selected icons assembled into a sprite
+https://lucide.dev • ISC and MIT, see Lucide.txt
+Inter variable Latin by Rasmus Andersson and the Inter project contributors
+https://rsms.me/inter/ • @fontsource-variable/inter 5.2.5
+SIL Open Font License 1.1, see Inter-OFL.txt.
+
+OBS Studio and DistroAV are separate open-source programs. NDI is a
+third-party technology and its runtime is subject to its own terms.
+Neither the programs nor the NDI runtime are bundled here.
+
+Optional developer checks (Node 22.18+). Tests refuse ports 8731, 8732 and 8733.
+node test.mjs                          Bible data and typed references
+node tests/desk.mjs                    citations and publication races
+node tests/server.mjs                  server protocol
+node tests/ui.mjs 8771                 studio and output in a private Chrome
+node tests/contrast.mjs 8781           text contrast on every background
+node tests/cards.mjs 8797              heard cards fit at short window sizes
+node tests/toggle.mjs 8795             green switch follows every click
+node tests/race.mjs DIR 8811           operator actions during live speech
+node tests/luganda.mjs                 spoken Luganda references
+node tests/luganda-live.mjs DIR 8871   Luganda listening through the whole app
+node tests/meaning.mjs                 search by meaning
+node tests/extra.mjs 8865              second language, search, service log
+node tests/slow.mjs 8861               slow fonts and pictures do not lose a send
+node tests/behind.mjs 8863             recovery when recognition falls behind
+node tests/clips.mjs DIR               build the speech set (macOS voices, ffmpeg)
+node tests/voice.mjs DIR 8761 0/1      speech evaluation
+The app itself needs no Node.js installation or build.
+
+Biblica(R) Open Luganda Contemporary Bible (LUG) - 31,104 verses
+Copyright (C) 1984, 1986, 1993, 2014 Biblica, Inc.
+Licence: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Source: https://ebible.org/details.php?id=lug
+Change made: the psalm titles that ran into verse 1 of 118 psalms were removed, so
+only the verse is shown. The changed text is under the same licence. "Biblica" is
+a trademark of Biblica, Inc.
+
+Search by meaning: multilingual-e5-small by Microsoft (MIT), 8-bit ONNX copy from
+https://huggingface.co/Xenova/multilingual-e5-small (not included, see scripts/fetch-models.sh). Run by ONNX Runtime Web
+1.31.1 (MIT) and @huggingface/tokenizers 0.3.0 (Apache-2.0). Verse index built from the BSB
+with tests/index-meaning.mjs. Everything runs on this Mac.
+
+Luganda listening: Sunbird AI's Whisper large-v3 for Ugandan languages, downloaded
+from Hugging Face after accepting its terms, not included here. Converted
+to runtime/ggml-large-v3-sunbird-q5_0.bin with tests/convert-whisper.mjs. The model
+page states the licence; read it before sharing the converted file.
